@@ -4,6 +4,7 @@ import Quickshell.Io
 import qs.Commons
 import "shared/Format.js" as Format
 import "shared/Palettes.js" as Palettes
+import "shared/live"
 
 // Yapper service: the single connection to omarchy-yapperd, the session state,
 // the room and invitation lists, and desktop notifications. Mounted when
@@ -1202,5 +1203,6 @@ Item {
     if (root.shell && typeof root.shell.summon === "function") root.shell.summon(root.pluginId, payload ? JSON.stringify(payload) : "{}")
   }
 
-  Component.onCompleted: { checkInstalled(); readShortcut() }
+  Component.onCompleted: { checkInstalled(); readShortcut(); Live.service = root }
+  Component.onDestruction: if (Live.service === root) Live.service = null
 }

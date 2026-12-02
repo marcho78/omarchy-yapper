@@ -6,6 +6,14 @@ All notable changes to the Yapper plugin. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- The bar widget works again in a replacement bar — a clone of `omarchy.bar`,
+  such as a themed bar. Omarchy deliberately gives the widgets a replacement
+  bar hosts a service-less entry facade, so `bar.shell.serviceFor()` returns
+  null there and the popup showed the daemon as missing. The service now
+  registers itself in a small shared singleton that the widget falls back to;
+  under the built-in bar nothing changes.
+
 ## [1.0.7]
 
 ### Security
