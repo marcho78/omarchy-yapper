@@ -4,6 +4,7 @@ import Quickshell.Io
 import qs.Commons
 import qs.Ui
 import "shared"
+import "shared/live"
 import "shared/Palettes.js" as Palettes
 
 // Yapper in the bar: the glyph with the unread count, and the popup under
@@ -17,8 +18,14 @@ Panel {
   ipcTarget: "marcho78.yapper"
   manageIpc: false
 
-  readonly property var service: (bar && bar.shell && typeof bar.shell.serviceFor === "function")
-    ? bar.shell.serviceFor("marcho78.yapper") : null
+  // A replacement bar is given a service-less shell facade, so the host
+  // lookup returns null there. Live.service is this plugin's own service,
+  // registered by Service.qml, so fall back to it.
+  readonly property var service: {
+    var hosted = (bar && bar.shell && typeof bar.shell.serviceFor === "function")
+      ? bar.shell.serviceFor("marcho78.yapper") : null
+    return hosted || Live.service
+  }
   readonly property bool loggedIn: service ? service.loggedIn : false
   readonly property int unreadTotal: service ? service.unreadTotal : 0
   readonly property int mentionTotal: {
